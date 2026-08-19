@@ -2,7 +2,7 @@
 <html lang="en" class="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#030712">
   <title>DG Work Manager</title>
 
@@ -66,7 +66,7 @@
 
   <!-- ======= HEADER ======= -->
   <header class="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3 md:px-6">
+    <div class="mx-auto flex max-w-6xl items-center gap-2 px-3 py-3 md:gap-3 md:px-6">
 
       <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-chart1/90">
         <svg class="h-5 w-5 text-white" viewBox="0 0 24 24" fill="currentColor">
@@ -102,7 +102,7 @@
   </header>
 
   <!-- ======= MAIN ======= -->
-  <main class="mx-auto max-w-6xl px-4 pb-28 pt-6 md:px-6 md:pb-16">
+  <main class="mx-auto max-w-6xl px-3 pt-4 sm:px-4 md:px-6 md:pt-6 md:pb-16 pb-[calc(7rem+env(safe-area-inset-bottom))]">
 
     <!-- DASHBOARD -->
     <section id="dashboard" class="section">
@@ -111,7 +111,7 @@
           <p class="text-xs font-semibold uppercase tracking-widest text-mutedfg" id="dashDateLabel">Today</p>
           <h2 class="text-2xl font-extrabold tracking-tight">Overview</h2>
         </div>
-        <button class="btn btn-primary !w-auto" data-goto="tasks">+ New Work</button>
+        <button class="btn btn-primary shrink-0 !w-auto" data-goto="tasks">+ New Work</button>
       </div>
 
       <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
@@ -313,7 +313,7 @@
   </main>
 
   <!-- ======= MOBILE BOTTOM NAV ======= -->
-  <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 backdrop-blur-md md:hidden" id="mobileNav"></nav>
+  <nav class="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden" id="mobileNav"></nav>
 
   <!-- ======= CONFIRM MODAL ======= -->
   <div id="confirmModal" class="modal-backdrop hidden">
