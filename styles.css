@@ -109,7 +109,6 @@ body {
   border: 1px solid var(--border);
   border-radius: 1rem;
   padding: 1.25rem;
-  box-shadow: 0 8px 30px -12px rgb(0 0 0 / 0.6);
 }
 
 .field {
@@ -121,13 +120,12 @@ body {
   font-size: 0.875rem;
   color: var(--foreground);
   outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 
 .field::placeholder { color: var(--muted-foreground); }
 .field:focus {
   border-color: var(--ring);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 30%, transparent);
 }
 select.field option { background: var(--popover); color: var(--foreground); }
 input[type="date"].field::-webkit-calendar-picker-indicator,
@@ -163,7 +161,6 @@ input[type="time"].field::-webkit-calendar-picker-indicator {
 .btn-primary {
   background: var(--primary);
   color: var(--primary-foreground);
-  box-shadow: 0 4px 20px -8px rgb(255 255 255 / 0.35);
 }
 .btn-primary:hover { filter: brightness(0.95); }
 
@@ -221,7 +218,6 @@ input[type="time"].field::-webkit-calendar-picker-indicator {
 .nav-pill.nav-active {
   background: var(--primary);
   color: var(--primary-foreground);
-  box-shadow: 0 4px 18px -8px rgb(255 255 255 / 0.4);
 }
 
 .nav-mobile {
@@ -264,7 +260,6 @@ input[type="time"].field::-webkit-calendar-picker-indicator {
   border-radius: 0.9rem;
   padding: 1rem 0.875rem;
   text-align: center;
-  box-shadow: 0 8px 30px -14px rgb(0 0 0 / 0.7);
   --tone: var(--foreground);
 }
 .stat-num {
@@ -316,7 +311,6 @@ input[type="time"].field::-webkit-calendar-picker-indicator {
   height: 0.625rem;
   border-radius: 9999px;
   background: var(--tone);
-  box-shadow: 0 0 10px var(--tone);
 }
 
 .mini-row {
@@ -339,7 +333,6 @@ input[type="time"].field::-webkit-calendar-picker-indicator {
   border-left: 3px solid var(--rail, var(--chart-1));
   border-radius: 0.85rem;
   padding: 0.9rem 1rem;
-  box-shadow: 0 4px 20px -12px rgb(0 0 0 / 0.6);
   transition: transform 0.15s ease, border-color 0.15s ease;
 }
 .item-card:hover { transform: translateY(-1px); border-color: var(--ring); }
@@ -427,7 +420,6 @@ input[type="time"].field::-webkit-calendar-picker-indicator {
   border: 1px solid var(--border);
   border-radius: 1rem;
   padding: 1.25rem;
-  box-shadow: 0 24px 60px -12px rgb(0 0 0 / 0.8);
   animation: slideUp 0.22s ease;
   max-height: 90vh;
   overflow-y: auto;
@@ -461,7 +453,6 @@ input[type="time"].field::-webkit-calendar-picker-indicator {
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--foreground);
-  box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.7);
   opacity: 0;
   transform: translateY(-8px);
   transition: opacity 0.25s ease, transform 0.25s ease;
