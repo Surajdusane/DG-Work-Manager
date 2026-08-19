@@ -88,6 +88,10 @@ body {
   font-family: "Inter", system-ui, sans-serif;
 }
 
+header {
+  padding-top: env(safe-area-inset-top);
+}
+
 .section { display: none; }
 .section.active { display: block; animation: fadeIn 0.25s ease; }
 

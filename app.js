@@ -454,6 +454,51 @@ $("clearBtn").addEventListener("click", () => {
   });
 });
 
+// ======================= PWA / INSTALL =======================
+
+let deferredPrompt = null;
+const installBtn = $("installBtn");
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+
+function hideInstallBtn() {
+  installBtn.classList.add("hidden");
+}
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  if (!isStandalone) installBtn.classList.remove("hidden");
+});
+
+window.addEventListener("appinstalled", () => {
+  deferredPrompt = null;
+  hideInstallBtn();
+  toast("App installed. Check your home screen.", "success");
+});
+
+if (isIOS && !isStandalone) installBtn.classList.remove("hidden");
+
+installBtn.addEventListener("click", async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    const choice = await deferredPrompt.userChoice;
+    if (choice.outcome === "accepted") toast("App installed. Check your home screen.", "success");
+    deferredPrompt = null;
+    hideInstallBtn();
+  } else if (isIOS) {
+    toast("Tap the Share button, then \"Add to Home Screen\".", "info");
+  } else {
+    toast("Open the browser menu and choose \"Install app\" / \"Add to Home screen\".", "info");
+  }
+});
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  });
+}
+
 // ======================= RENDER: TASKS =======================
 
 function renderTasks() {
