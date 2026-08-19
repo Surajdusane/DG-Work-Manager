@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1565c0">
+  <title>DG Work Manager</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+  <h1>DG Work Manager</h1>
+  <p>Service • AMC • Breakdown • Daily Work</p>
+</header>
+
+<nav class="tabs">
+  <button onclick="showSection('dashboard')">Dashboard</button>
+  <button onclick="showSection('tasks')">Tasks</button>
+  <button onclick="showSection('amc')">AMC</button>
+  <button onclick="showSection('customers')">Customers</button>
+  <button onclick="showSection('history')">History</button>
+</nav>
+
+<main class="container">
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="section active">
+
+    <h2>Dashboard</h2>
+
+    <div class="stats">
+      <div class="stat">
+        <span id="totalCount">0</span>
+        <small>Total Work</small>
+      </div>
+
+      <div class="stat">
+        <span id="pendingCount">0</span>
+        <small>Pending</small>
+      </div>
+
+      <div class="stat">
+        <span id="completedCount">0</span>
+        <small>Completed</small>
+      </div>
+
+      <div class="stat">
+        <span id="overdueCount">0</span>
+        <small>Overdue</small>
+      </div>
+
+      <div class="stat">
+        <span id="amcCount">0</span>
+        <small>Active AMC</small>
+      </div>
+
+      <div class="stat">
+        <span id="upcomingCount">0</span>
+        <small>Upcoming</small>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Today's / Upcoming Work</h3>
+      <div id="dashboardList"></div>
+    </div>
+
+  </section>
+
+
+  <!-- TASKS -->
+  <section id="tasks" class="section">
+
+    <div class="card">
+
+      <h2>Add New Work</h2>
+
+      <input id="workTitle" placeholder="Work / Task name">
+
+      <input id="customerName" placeholder="Customer name">
+
+      <input id="customerPhone" placeholder="Customer mobile">
+
+      <input id="dgDetails" placeholder="DG / Machine details e.g. 125 KVA">
+
+      <select id="workType">
+        <option value="Service">Service</option>
+        <option value="Breakdown">Breakdown</option>
+        <option value="Installation">Installation</option>
+        <option value="AMC">AMC</option>
+        <option value="Repair">Repair</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <textarea id="workDescription"
+        placeholder="Work description"></textarea>
+
+      <input id="workDate" type="date">
+
+      <input id="workTime" type="time">
+
+      <select id="workPriority">
+        <option value="Low">Low Priority</option>
+        <option value="Medium" selected>Medium Priority</option>
+        <option value="High">High Priority</option>
+        <option value="Urgent">Urgent</option>
+      </select>
+
+      <button class="primary" onclick="addWork()">
+        + Add Work
+      </button>
+
+    </div>
+
+
+    <div class="card">
+
+      <div class="section-head">
+        <h2>Pending Work</h2>
+
+        <input
+          id="taskSearch"
+          placeholder="Search work..."
+          oninput="renderTasks()">
+      </div>
+
+      <select id="taskFilter" onchange="renderTasks()">
+        <option value="All">All Work</option>
+        <option value="Service">Service</option>
+        <option value="Breakdown">Breakdown</option>
+        <option value="Installation">Installation</option>
+        <option value="AMC">AMC</option>
+        <option value="Repair">Repair</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <div id="taskList"></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- AMC -->
+  <section id="amc" class="section">
+
+    <div class="card">
+
+      <h2>Add AMC</h2>
+
+      <input id="amcCustomer" placeholder="Customer name">
+
+      <input id="amcPhone" placeholder="Customer mobile">
+
+      <input id="amcMachine" placeholder="DG / Machine e.g. 250 KVA">
+
+      <input id="amcEngine" placeholder="Engine / Serial No.">
+
+      <input id="amcStart" type="date">
+
+      <input id="amcEnd" type="date">
+
+      <input id="amcNextService" type="date">
+
+      <select id="amcFrequency">
+        <option value="Monthly">Monthly</option>
+        <option value="Quarterly">Quarterly</option>
+        <option value="Half Yearly">Half Yearly</option>
+        <option value="Yearly">Yearly</option>
+        <option value="Custom">Custom</option>
+      </select>
+
+      <textarea id="amcNotes"
+        placeholder="AMC notes"></textarea>
+
+      <button class="primary" onclick="addAMC()">
+        + Add AMC
+      </button>
+
+    </div>
+
+
+    <div class="card">
+
+      <h2>AMC Records</h2>
+
+      <input
+        id="amcSearch"
+        placeholder="Search AMC..."
+        oninput="renderAMC()">
+
+      <div id="amcList"></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- CUSTOMERS -->
+  <section id="customers" class="section">
+
+    <div class="card">
+
+      <h2>Customers</h2>
+
+      <input
+        id="customerSearch"
+        placeholder="Search customer..."
+        oninput="renderCustomers()">
+
+      <div id="customerList"></div>
+
+    </div>
+
+  </section>
+
+
+  <!-- HISTORY -->
+  <section id="history" class="section">
+
+    <div class="card">
+
+      <h2>Completed Work History</h2>
+
+      <input
+        id="historySearch"
+        placeholder="Search history..."
+        oninput="renderHistory()">
+
+      <div id="historyList"></div>
+
+    </div>
+
+  </section>
+
+</main>
+
+<script src="app.js"></script>
+
+</body>
+</html>
